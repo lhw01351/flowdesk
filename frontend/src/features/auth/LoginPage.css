@@ -1,0 +1,26 @@
+/* 로그인 화면 전용 스타일 (기존 login.html 의 <style> 을 옮김) */
+.login-page { min-height: 100vh; display: flex; flex-direction: column; }
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+.login-card {
+  width: 100%; max-width: 400px; background: var(--surface);
+  border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border);
+  padding: 28px 26px 24px;
+}
+.login-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.login-desc { font-size: 12px; color: var(--text-ter); margin-bottom: 22px; }
+.login-field { margin-bottom: 16px; }
+.login-err {
+  margin-top: 12px; padding: 10px 12px; background: var(--danger-light);
+  color: var(--danger); border-radius: 8px; font-size: 12px; font-weight: 500;
+}
+.login-footer { text-align: center; font-size: 11px; color: var(--text-ter); padding: 16px; }
+.login-page .fd-header-inner { max-width: 420px; margin: 0 auto; }
+.btn-full { width: 100%; margin-top: 8px; }
+.btn-guest {
+  width: 100%; margin-top: 10px;
+  background: #fff; color: var(--text); border: 1px solid var(--border);
+}
+.btn-guest:hover { background: #f4f5f8; }
+.guest-hint {
+  margin-top: 10px; font-size: 11px; color: var(--text-ter); text-align: center; line-height: 1.45;
+}

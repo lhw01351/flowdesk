@@ -1,0 +1,10 @@
+/*
+ * 전역 스타일
+ * - 기존 화면과 같은 디자인을 쓰기 위해 Spring static 의 CSS 를 그대로 가져온다 (복사하지 않음)
+ * - React 화면 전용 스타일은 각 화면 폴더의 .css 에 둔다 (예: features/auth/LoginPage.css)
+ */
+@import '@legacy/css/theme.css';
+@import '@legacy/css/app-shell.css';
+
+/* 버튼 모양 링크(<a class="fd-btn">)의 밑줄 제거 — 기존 화면은 button 만 써서 없던 규칙 */
+a.fd-btn { text-decoration: none; }

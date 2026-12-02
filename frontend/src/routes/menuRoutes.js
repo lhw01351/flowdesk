@@ -1,0 +1,13 @@
+/**
+ * 메뉴 키(fd_menu.menu_key) → React 화면 경로
+ * - 여기에 등록된 메뉴만 React 화면으로 열리고, 나머지는 기존 HTML(page)로 이동한다.
+ * - 화면을 하나 옮길 때마다 이 표에 한 줄 + App.jsx 에 Route 한 줄을 추가한다.
+ */
+export const MENU_ROUTES = {
+  home: '/'
+};
+
+/** React 로 옮긴 메뉴면 경로, 아니면 null */
+export function reactPathOf(menuKey) {
+  return Object.prototype.hasOwnProperty.call(MENU_ROUTES, menuKey) ? MENU_ROUTES[menuKey] : null;
+}

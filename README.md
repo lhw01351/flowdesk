@@ -95,6 +95,7 @@ cp /mnt/d/ispark_prj/flowdesk/target/flowdesk.war ~/tomcat/webapps/
 - [포트폴리오](docs/PORTFOLIO.md) · [개요](docs/OVERVIEW.md) · [작업 이력](docs/WORK_HISTORY.md) · [변경 요약](docs/CHANGELOG.md)
 - [배포](docs/DEPLOY.md) · [서비스 기동](docs/OPS_SERVICE.md) · [MySQL](docs/MYSQL.md) · [환경변수](docs/ENV.md)
 - [CI/CD](docs/CI_CD.md) · [보안 점검](docs/SECURITY_AUDIT.md)
+- [React 프론트(전환 중)](frontend/README.md)
 
 ## 보안
 
