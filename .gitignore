@@ -46,3 +46,7 @@ scripts/WslPortBridge/*.log
 # OS
 Thumbs.db
 desktop.ini
+
+# React 화면 (frontend/) — 빌드 결과물은 커밋하지 않음 (npm run build 로 생성)
+frontend/node_modules/
+src/main/resources/static/app/

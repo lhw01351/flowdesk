@@ -125,6 +125,11 @@ public class AuthFilter extends OncePerRequestFilter {
     if ("/login.html".equals(path) || "/error".equals(path)) {
       return true;
     }
+    // React 화면(/app/**): 빈 HTML·JS·CSS 만 내려가고, 로그인 확인은 화면이 /api/auth/me 로 직접 한다.
+    // 데이터는 모두 /api/** 에서 이 필터가 계속 검사하므로 열어 두어도 노출되는 정보가 없다.
+    if ("/app".equals(path) || path.startsWith("/app/")) {
+      return true;
+    }
     if (path.startsWith("/api/auth/login") || path.startsWith("/api/auth/me")) {
       return true;
     }

@@ -1,9 +1,15 @@
 # FlowDesk 변경 요약
 
-최종 갱신: 2026-11-08
+최종 갱신: 2026-12-02
 
 상세 일지 대신 **현재 공개 스냅샷 기준** 요약입니다.  
 전체 맥락: [WORK_HISTORY.md](WORK_HISTORY.md)
+
+## 2026-12-02 — React 화면 전환 기반
+
+- `frontend/` 추가: Vite + React 18 + React Router (로그인 · 공통 레이아웃 · 메뉴 트리 · 홈)
+- `/app/**` 에서 React 화면 제공, 옮기지 않은 메뉴는 기존 HTML 로 연결
+- `SpaForwardController`(새로고침 지원) · `AuthFilter` `/app/**` 허용 · CI 에 프론트 빌드 추가
 
 ## 2026-11-08 — 운영·보안 문서 · 접근 점검
 
