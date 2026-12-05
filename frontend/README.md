@@ -125,5 +125,5 @@ frontend/
 **채팅 연결**: 서버는 `/ws-chat` 를 SockJS 로 열어 두었고, SockJS 서버는 `/ws-chat/websocket` 으로 일반 WebSocket 도 받습니다.  
 그래서 React 쪽은 SockJS 없이 `@stomp/stompjs` 하나로 연결합니다 (`features/home/useChatSocket.js`).
 
-**기존 HTML 파일**: `static/*.html` · `js/app-shell.js` 등은 지금은 주소가 React 로 넘어가서 쓰이지 않습니다.  
+**기존 HTML 파일**: `static/*.html` · `js/*.js` 는 삭제했습니다. 예전 주소로 들어와도 서버(`WebConfig`)가 React 주소로 보내 줍니다.  
 `css/theme.css` · `css/app-shell.css` · `css/profile-crop.css` 는 React 가 그대로 가져다 쓰므로 지우면 안 됩니다.

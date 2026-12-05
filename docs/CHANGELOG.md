@@ -5,6 +5,12 @@
 상세 일지 대신 **현재 공개 스냅샷 기준** 요약입니다.  
 전체 맥락: [WORK_HISTORY.md](WORK_HISTORY.md)
 
+## 2026-12-05 — 기존 HTML 화면 파일 삭제
+
+- `static/*.html` 9개와 `js/app-shell.js` · `js/profile-crop.js` 삭제 (모두 React 로 이전됨)
+- 예전 주소는 그대로 `/app/...` 로 리다이렉트, `css/*.css` 는 React 가 쓰므로 유지
+- 문서·방화벽 안내 스크립트의 접속 주소를 `/flowdesk/app/login` 으로 갱신
+
 ## 2026-12-05 — 계정 하드코딩 제거
 
 - 로그인 화면의 「게스트로 둘러보기」(guest / guest 자동 로그인) 버튼 삭제

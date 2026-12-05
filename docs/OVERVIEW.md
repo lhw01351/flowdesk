@@ -34,21 +34,16 @@ kr.flowdesk
 ```
 
 ```
+frontend/                    # React 화면 소스 (빌드 결과 → static/app)
 src/main/resources/static/
-├── css/theme.css, app-shell.css
-├── js/app-shell.js          # 셸·인증·menuTree·사용자 콤보·XSS escape
-├── login.html / home.html
-├── index.html               # 문의 트래커 (소유자 콤보)
-├── health.html / remind.html / access.html
-├── users.html               # 회원·login-as (admin·hwlee)
-├── menus.html               # 메뉴·권한 매핑 (admin·hwlee)
-└── access.html              # 로그인 로그 (admin·hwlee)
+├── css/theme.css, app-shell.css, profile-crop.css   # React 가 가져다 씀
+└── app/                     # React 빌드 결과 (git 에 없음)
 ```
 
 ## 화면 · 권한 흐름
 
 ```
-login.html
+/app/login
   → 세션(username, auth_cd, role)
   → /api/auth/me → menus + menuList + menuTree
   → app-shell 좌측 메뉴 동적 표시
@@ -118,4 +113,4 @@ auth_cd 02
 
 - 색·타이포·카드·버튼·기간 툴바: `theme.css` 의 `fd-*`
 - 사이드바: `app-shell.css`
-- 브랜드 문구 변경 시 `app-shell.js` + `login.html` 함께 수정
+- 브랜드 문구 변경 시 `frontend/src/layouts` + `features/auth/LoginPage.jsx` 함께 수정
