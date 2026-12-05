@@ -1,9 +1,9 @@
 # FlowDesk Frontend (React)
 
-기존 정적 HTML 화면(`src/main/resources/static/*.html`)을 **React 로 한 화면씩 옮기는** 작업 폴더입니다.  
-백엔드(Spring REST API)는 그대로 쓰고, 화면만 바꿉니다. 옮기는 동안 기존 HTML 화면도 계속 동작합니다.
+FlowDesk 의 화면(프론트엔드)입니다. 기존 정적 HTML 화면(`src/main/resources/static/*.html`)을 **모두 React 로 옮겼습니다.**  
+백엔드(Spring REST API + MyBatis)는 그대로 쓰고, 화면만 바꿨습니다. 기존 HTML 주소로 들어오면 서버가 같은 기능의 React 주소로 보내 줍니다.
 
-- 스택: React 18 · React Router 6 · Vite 5 (JavaScript)
+- 스택: React 18 · React Router 6 · Vite 5 (JavaScript) · Chart.js 4 · @stomp/stompjs 7(채팅)
 - 진행 계획: Claude Doc「FlowDesk 구조 분석 & React 전환 학습 계획」 0~10단계
 
 ---
@@ -58,8 +58,18 @@ frontend/
     ├── routes/menuRoutes.js# 메뉴 키 → React 경로 (옮긴 화면만 등록)
     ├── layouts/            # 로그인 후 공통 틀: AppShell · SideNav · UserMenu
     ├── features/           # 업무 단위 폴더 (화면 + 그 화면의 API + 스타일)
-    │   ├── auth/           #   로그인 · 세션(AuthContext) · 로그인 가드
-    │   └── home/           #   홈
+    │   ├── auth/           #   로그인 · 세션(AuthContext) · 로그인/메뉴 권한 가드
+    │   ├── home/           #   홈: 날씨 · 리마인드 · 실시간 채팅 · 인바디 요약   (home.html)
+    │   ├── inquiry/        #   문의 트래커: 등록 · 대시보드 · 전체 목록          (index.html)
+    │   ├── inbody/         #   인바디 케어                                       (health.html)
+    │   ├── reminder/       #   리마인드                                         (remind.html)
+    │   ├── access/         #   로그인 로그                                       (access.html)
+    │   ├── users/          #   회원 관리 + 프로필 사진 크롭                      (users.html)
+    │   ├── menus/          #   메뉴 관리                                         (menus.html)
+    │   └── chatFiles/      #   채팅 첨부                                         (chat-files.html)
+    ├── components/         # 두 화면 이상에서 쓰는 부품: Toast · ConfirmDialog · Pager · ChartCanvas …
+    ├── hooks/              # 공통 훅: usePeriod(기간) · useOwner(대상 사용자) · useTrackAccess(접속 기록)
+    ├── utils/              # 날짜 · 페이징 · 숫자 형식 · localStorage
     ├── pages/              # 업무와 무관한 화면 (404 등)
     └── styles/index.css    # 전역 스타일 (기존 theme.css · app-shell.css 를 그대로 import)
 ```
@@ -103,11 +113,17 @@ frontend/
 
 ---
 
-## 5. 서버 쪽 연결 (이번에 추가)
+## 5. 서버 쪽 연결
 
 | 파일 | 내용 |
 |------|------|
-| `config/AuthFilter` | `/app/**` 는 로그인 없이 열람 허용 (빈 HTML·JS 뿐, 데이터는 `/api` 가 계속 검사) |
+| `config/AuthFilter` | `/app/**` 는 로그인 없이 열람 허용 (빈 HTML·JS 뿐, 데이터는 `/api` 가 계속 검사). 미로그인·권한 없음은 `/app/login`·`/app/` 로 |
 | `web/system/SpaForwardController` | `/app/remind` 같은 주소로 새로고침해도 `app/index.html` 을 돌려줌 |
+| `config/WebConfig` | `/` → `/app/`, 기존 `*.html` 주소 → 같은 기능의 React 주소로 리다이렉트 |
+| `scripts/deploy-wsl.sh` | WAR 만들기 전에 `frontend` 에서 `npm ci && npm run build` (Node 18+ 필요, 건너뛰기 `SKIP_FRONTEND=1`) |
 
-아직 안 한 것: 접속 로그 기록(`cxTrackAccess`), 세션 자동 갱신 타이머, 배포 스크립트(`deploy-wsl.sh`)에 프론트 빌드 추가 → 해당 단계에서 진행.
+**채팅 연결**: 서버는 `/ws-chat` 를 SockJS 로 열어 두었고, SockJS 서버는 `/ws-chat/websocket` 으로 일반 WebSocket 도 받습니다.  
+그래서 React 쪽은 SockJS 없이 `@stomp/stompjs` 하나로 연결합니다 (`features/home/useChatSocket.js`).
+
+**기존 HTML 파일**: `static/*.html` · `js/app-shell.js` 등은 지금은 주소가 React 로 넘어가서 쓰이지 않습니다.  
+`css/theme.css` · `css/app-shell.css` · `css/profile-crop.css` 는 React 가 그대로 가져다 쓰므로 지우면 안 됩니다.
