@@ -29,7 +29,7 @@ export default function LoginPage() {
     return <Navigate to={from} replace />;
   }
 
-  /** 로그인 공통 처리 (일반 · 게스트 버튼이 같이 사용) */
+  /** 로그인 처리 */
   async function doLogin(id, pw) {
     setError('');
     if (!id || !pw) {
@@ -52,12 +52,6 @@ export default function LoginPage() {
     // form 기본 동작(페이지 새로고침) 막기
     e.preventDefault();
     doLogin(username.trim(), password);
-  }
-
-  function handleGuest() {
-    setUsername('guest');
-    setPassword('guest');
-    doLogin('guest', 'guest');
   }
 
   return (
@@ -99,10 +93,6 @@ export default function LoginPage() {
             <button type="submit" className="fd-btn fd-btn-primary btn-full" disabled={busy}>
               {busy ? '접속 정보 확인 중…' : '로그인'}
             </button>
-            <button type="button" className="fd-btn btn-guest" disabled={busy} onClick={handleGuest}>
-              {busy ? '접속 중…' : '게스트로 둘러보기'}
-            </button>
-            <div className="guest-hint">채용·포폴 열람용</div>
             {/* 에러가 있을 때만 그린다 (조건부 렌더링) */}
             {error && <div className="login-err">{error}</div>}
           </form>

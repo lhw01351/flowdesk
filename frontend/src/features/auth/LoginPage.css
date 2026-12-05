@@ -16,11 +16,3 @@
 .login-footer { text-align: center; font-size: 11px; color: var(--text-ter); padding: 16px; }
 .login-page .fd-header-inner { max-width: 420px; margin: 0 auto; }
 .btn-full { width: 100%; margin-top: 8px; }
-.btn-guest {
-  width: 100%; margin-top: 10px;
-  background: #fff; color: var(--text); border: 1px solid var(--border);
-}
-.btn-guest:hover { background: #f4f5f8; }
-.guest-hint {
-  margin-top: 10px; font-size: 11px; color: var(--text-ter); text-align: center; line-height: 1.45;
-}
