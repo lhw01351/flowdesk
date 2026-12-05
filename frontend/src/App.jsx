@@ -10,6 +10,7 @@ import AccessPage from '@/features/access/AccessPage';
 import UsersPage from '@/features/users/UsersPage';
 import MenusPage from '@/features/menus/MenusPage';
 import ChatFilesPage from '@/features/chatFiles/ChatFilesPage';
+import InquiryPage from '@/features/inquiry/InquiryPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 /**
@@ -30,6 +31,7 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
+          <Route path="inquiries" element={menu('cx', <InquiryPage />)} />
           <Route path="remind" element={menu('remind', <RemindPage />)} />
           <Route path="inbody" element={menu('health', <InbodyPage />)} />
           <Route path="access" element={menu('access', <AccessPage />)} />
