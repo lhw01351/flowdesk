@@ -163,19 +163,7 @@ public class AuthDataBootstrap implements ApplicationRunner {
     ensureUserIfPassword("hwlee", seedProperties.getHwleePassword(), "이현욱", FdAuthService.AUTH_ADMIN);
     ensureUserIfPassword("hani", seedProperties.getHaniPassword(), "김하니", FdAuthService.AUTH_ADMIN);
     ensureUserIfPassword("guest", seedProperties.getGuestPassword(), "손님", FdAuthService.AUTH_USER);
-
-    // 표시명·권한 보정 (비밀번호 변경 없음)
-    patchUser("admin", "관리자", FdAuthService.AUTH_ADMIN);
-    patchUser("hwlee", "이현욱", FdAuthService.AUTH_ADMIN);
-    // 표시명만 보정. 권한은 DB(회원 관리) 값을 유지 — 계정명으로 강제하지 않음
-    patchUser("guest", "손님", null);
-    patchUser("hani", "김하니", FdAuthService.AUTH_ADMIN);
-
-    // 포폴용 게스트 비번 동기화 (기본 guest — 공개 데모)
-    if (seedProperties.getGuestPassword() != null
-        && !seedProperties.getGuestPassword().trim().isEmpty()) {
-      ensurePassword("guest", seedProperties.getGuestPassword().trim());
-    }
+    // 기존 계정의 권한·비밀번호는 DB(회원 관리) 값을 그대로 둔다 — 계정명으로 강제하지 않음
   }
 
   private void ensureUserIfPassword(String username, String password, String display, String authCd) {
@@ -220,34 +208,4 @@ public class AuthDataBootstrap implements ApplicationRunner {
     log.info("계정 시드: {} ({})", username, display);
   }
 
-  private void patchUser(String username, String display, String authCd) {
-    AppUser u = appUserService.findByUsername(username);
-    if (u == null) return;
-    boolean dirty = false;
-    AppUser patch = new AppUser();
-    patch.setUsername(u.getUsername());
-    patch.setDisplayName(display);
-    patch.setAuthCd(authCd != null ? authCd : u.getAuthCd());
-    patch.setNote(u.getNote());
-    if (display != null && !display.equals(u.getDisplayName())) dirty = true;
-    if (authCd != null && !authCd.equals(u.getAuthCd())) dirty = true;
-    if (dirty) {
-      appUserService.update(u.getId(), patch);
-    }
-  }
-
-  /** 기존 계정의 데모 비밀번호를 목표 값으로 맞춤 (포폴 게스트 등) */
-  private void ensurePassword(String username, String password) {
-    AppUser u = appUserService.findByUsername(username);
-    if (u == null || password == null || password.isEmpty()) return;
-    if (password.equals(u.getPassword())) return;
-    AppUser patch = new AppUser();
-    patch.setUsername(u.getUsername());
-    patch.setPassword(password);
-    patch.setDisplayName(u.getDisplayName());
-    patch.setAuthCd(u.getAuthCd());
-    patch.setNote(u.getNote());
-    appUserService.update(u.getId(), patch);
-    log.info("계정 비밀번호 동기화: {}", username);
-  }
 }

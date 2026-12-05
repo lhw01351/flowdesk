@@ -68,7 +68,8 @@ cases = [
     ("admin", pass_of("ADMIN"), "01", True, True, True),
     ("hwlee", pass_of("HWLEE"), "01", True, True, True),
     ("hani", pass_of("HANI"), "01", True, False, False),
-    ("guest", pass_of("GUEST", "guest"), "02", False, False, False),
+    # guest(02) 도 문의 트래커 메뉴가 열려 있음 (본인 데이터만)
+    ("guest", pass_of("GUEST", "guest"), "02", True, False, False),
 ]
 
 print("login matrix")
