@@ -1,0 +1,9 @@
+.stat-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.stat-pill {
+  background: var(--surface-alt); border: 1px solid var(--border-light);
+  border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 650; color: var(--text-sec);
+}
+.stat-pill strong { color: var(--text); margin-left: 4px; }
+@media (max-width: 900px) {
+  .stat-pill { font-size: 11px; padding: 5px 10px; }
+}

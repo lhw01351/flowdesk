@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthContext';
 import SideNav from './SideNav';
 import UserMenu from './UserMenu';
+import useTrackAccess from '@/hooks/useTrackAccess';
 
 /**
  * 로그인 후 공통 레이아웃 (기존 app-shell.js 의 mountShell)
@@ -14,6 +15,8 @@ const SIDEBAR_KEY = 'fd-shell-collapsed';
 
 export default function AppShell() {
   const { me, refresh, logout } = useAuth();
+  // 화면 이동 시 접속 기록
+  useTrackAccess(me.menuList);
   // 모바일 메뉴 열림
   const [navOpen, setNavOpen] = useState(false);
   // 데스크톱 사이드바 접힘 (처음 한 번만 localStorage 에서 읽는다)
