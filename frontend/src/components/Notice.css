@@ -1,0 +1,4 @@
+/* 기존 users.html / menus.html 의 .err · .ok-msg 와 같은 모양 */
+.fd-notice { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; }
+.fd-notice-err { background: var(--danger-light); color: var(--danger); }
+.fd-notice-ok { background: #E9F8EF; color: #1B7A45; }

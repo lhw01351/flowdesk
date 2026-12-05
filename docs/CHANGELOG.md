@@ -1,9 +1,16 @@
 # FlowDesk 변경 요약
 
-최종 갱신: 2026-12-02
+최종 갱신: 2026-12-05
 
 상세 일지 대신 **현재 공개 스냅샷 기준** 요약입니다.  
 전체 맥락: [WORK_HISTORY.md](WORK_HISTORY.md)
+
+## 2026-12-05 — 전체 화면 React 전환
+
+- 홈(날씨·리마인드·실시간 채팅·인바디 요약) · 문의 트래커 · 인바디 · 리마인드 · 로그인 로그 · 회원 · 메뉴 · 채팅 첨부를 React 로 이전 (백엔드 MyBatis API 그대로)
+- 기존 `*.html` 주소와 `/` 는 같은 기능의 `/app/...` 로 리다이렉트
+- 채팅은 `@stomp/stompjs` 로 `/ws-chat/websocket` 직접 연결
+- `deploy-wsl.sh` 에 React 빌드 단계 추가 (헬스체크 주소 `/flowdesk/app/login`), 스모크 테스트 주소 갱신
 
 ## 2026-12-02 — React 화면 전환 기반
 

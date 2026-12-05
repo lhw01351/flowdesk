@@ -12,7 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * 없는 경로(404) → 미로그인: login.html / 로그인됨: home.html
+ * 없는 경로(404) → React 화면(/app/): 미로그인이면 React 가 로그인으로 보낸다
  * API 요청은 JSON 404 유지
  */
 @Controller
@@ -46,7 +46,7 @@ public class AppErrorController implements ErrorController {
 
     HttpSession session = request.getSession(false);
     boolean loggedIn = session != null && session.getAttribute(AuthController.SESSION_USER) != null;
-    response.sendRedirect(ctx + (loggedIn ? "/home.html" : "/login.html"));
+    response.sendRedirect(ctx + (loggedIn ? "/app/" : "/app/login"));
     return null;
   }
 

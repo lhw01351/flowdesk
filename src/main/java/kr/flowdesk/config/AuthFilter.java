@@ -54,7 +54,7 @@ public class AuthFilter extends OncePerRequestFilter {
       }
       // 알려진 앱 페이지만 로그인으로 유도. 스캐너 경로(/.env, *.php 등)는 404
       if (isKnownAppPage(path)) {
-        response.sendRedirect(ctx + "/login.html");
+        response.sendRedirect(ctx + "/app/login");
         return;
       }
       response.sendError(HttpServletResponse.SC_NOT_FOUND);
@@ -118,7 +118,7 @@ public class AuthFilter extends OncePerRequestFilter {
       response.getWriter().write("{\"ok\":false,\"message\":\"권한이 없습니다.\"}");
       return;
     }
-    response.sendRedirect(ctx + "/home.html");
+    response.sendRedirect(ctx + "/app/");
   }
 
   private boolean isPublic(String path) {

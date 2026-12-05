@@ -9,13 +9,13 @@ ok() { echo "  OK  $*"; PASS=$((PASS+1)); }
 bad() { echo "  FAIL $*"; FAIL=$((FAIL+1)); }
 
 echo "=== static ==="
-for p in /login.html /css/theme.css /js/app-shell.js; do
+for p in /app/login /css/theme.css; do
   code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE$p" || true)
   if [ "$code" = "200" ]; then ok "$p $code"; else bad "$p $code"; fi
 done
 
-# 보호 HTML: 미로그인 시 로그인으로 리다이렉트
-for p in /home.html /users.html /menus.html; do
+# 기존 HTML 주소: React 경로로 리다이렉트
+for p in / /login.html /home.html /users.html /menus.html; do
   code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE$p" || true)
   if [ "$code" = "302" ]; then ok "$p(unauth) $code"; else bad "$p(unauth) $code"; fi
 done
@@ -143,7 +143,7 @@ rc=$?
 if [ $rc -ne 0 ]; then FAIL=$((FAIL+1)); else PASS=$((PASS+1)); fi
 
 echo "=== headers (optional) ==="
-hdr=$(curl -sI "$BASE/login.html" | tr -d '\r')
+hdr=$(curl -sI "$BASE/app/login" | tr -d '\r')
 echo "$hdr" | grep -qi "Content-Security-Policy" && ok "CSP" || bad "CSP missing"
 echo "$hdr" | grep -qi "X-Frame-Options" && ok "X-Frame-Options" || bad "X-Frame-Options missing"
 

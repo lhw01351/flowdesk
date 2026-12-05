@@ -1,0 +1,12 @@
+/* 메뉴 관리 (기존 menus.html <style> 이전) */
+.menus-auth-select { min-height: 72px; }
+.menus-page .row-actions { display: flex; gap: 6px; }
+.menus-page .row-actions button { font-size: 12px; padding: 4px 10px; }
+.menus-page .badge {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: #EEF0F6; color: #4A4D63; margin-right: 4px;
+}
+.menus-page .badge.on { background: #E8F1FF; color: #1D5BBF; }
+.menus-page .edit-panel { margin-top: 16px; }
+.menus-page .form-actions { display: flex; gap: 8px; margin-top: 12px; }
+.menus-page .field-hint { font-size: 11px; color: var(--text-ter); margin-top: 4px; }

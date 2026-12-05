@@ -1,0 +1,18 @@
+/* 채팅 첨부 (기존 chat-files.html <style> 이전) */
+.cf-page .thumb {
+  width: 48px; height: 48px; object-fit: cover; border-radius: 8px;
+  border: 1px solid var(--border-light); background: #fff;
+}
+.cf-page .file-ico {
+  width: 48px; height: 48px; border-radius: 8px; background: var(--surface-alt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: var(--text-ter);
+}
+.cf-page .name-cell { font-weight: 700; font-size: 13px; }
+.cf-page .sub { font-size: 11px; color: var(--text-ter); margin-top: 2px; }
+.cf-page .cf-desktop { display: block; }
+.cf-page .cf-mobile { display: none; }
+@media (max-width: 900px) {
+  .cf-page .cf-desktop { display: none; }
+  .cf-page .cf-mobile { display: block; }
+}

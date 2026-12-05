@@ -41,7 +41,17 @@ export default defineConfig(({ command }) => {
     },
     build: {
       outDir: '../src/main/resources/static/app',
-      emptyOutDir: true
+      emptyOutDir: true,
+      rollupOptions: {
+        output: {
+          // 자주 안 바뀌는 라이브러리는 따로 묶어서 브라우저 캐시를 오래 쓰게 한다
+          manualChunks: {
+            react: ['react', 'react-dom', 'react-router-dom'],
+            chart: ['chart.js'],
+            stomp: ['@stomp/stompjs']
+          }
+        }
+      }
     }
   };
 });

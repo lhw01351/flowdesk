@@ -9,12 +9,13 @@
 #   FLOWDESK_MVN      mvn 경로
 #   SKIP_GIT=1        git pull 생략
 #   SKIP_BUILD=1      maven 빌드 생략 (이미 war 있을 때)
+#   SKIP_FRONTEND=1   React(frontend) 빌드 생략 (static/app 이 이미 있을 때)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 TOMCAT_HOME="${FLOWDESK_TOMCAT:-$HOME/tomcat}"
 MVN_BIN="${FLOWDESK_MVN:-/mnt/d/ispark_prj/tools/apache-maven-3.9.6/bin/mvn}"
-HEALTH_URL="${FLOWDESK_HEALTH_URL:-http://127.0.0.1:8080/flowdesk/login.html}"
+HEALTH_URL="${FLOWDESK_HEALTH_URL:-http://127.0.0.1:8080/flowdesk/app/login}"
 BRANCH="${FLOWDESK_BRANCH:-}"
 
 step() {
@@ -90,8 +91,19 @@ else
   ok_line "현재 폴더 코드로 진행"
 fi
 
-step "[3/6] 프로젝트 빌드 (WAR 만들기)"
+step "[3/6] 프로젝트 빌드 (React → WAR 만들기)"
 if [ "${SKIP_BUILD:-0}" != "1" ]; then
+  # React 화면은 frontend/ 에서 빌드해 static/app 에 넣은 뒤 WAR 에 같이 담긴다 (static/app 은 git 에 없음)
+  if [ "${SKIP_FRONTEND:-0}" != "1" ]; then
+    if ! command -v npm >/dev/null 2>&1; then
+      fail "npm(Node.js)을 찾을 수 없습니다. Node 18 이상 설치 또는 SKIP_FRONTEND=1"
+    fi
+    info "React 빌드 중… (npm ci → npm run build)"
+    (cd "$REPO_DIR/frontend" && npm ci --no-audit --no-fund && npm run build)
+    ok_line "React 빌드 완료 → src/main/resources/static/app"
+  else
+    warn "SKIP_FRONTEND=1 → React 빌드를 건너뜁니다"
+  fi
   info "Maven package 실행 중… (1~2분 걸릴 수 있습니다)"
   "$MVN_BIN" -B -DskipTests clean package
   ok_line "빌드 완료"
