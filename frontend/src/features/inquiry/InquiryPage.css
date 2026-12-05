@@ -1002,4 +1002,5 @@
     #cardSla .card-header { align-items: flex-start; }
     #cardSla .card-title { flex-wrap: wrap; }
     #cardSla .card-subtitle { flex-basis: 100%; }
+  }
 }
