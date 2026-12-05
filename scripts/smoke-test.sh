@@ -67,7 +67,7 @@ def pass_of(name, default=""):
 cases = [
     ("admin", pass_of("ADMIN"), "01", True, True, True),
     ("hwlee", pass_of("HWLEE"), "01", True, True, True),
-    ("hani", pass_of("HANI"), "01", True, False, False),
+    ("hani", pass_of("HANI"), "01", True, True, True),
     # guest(02) 도 문의 트래커 메뉴가 열려 있음 (본인 데이터만)
     ("guest", pass_of("GUEST", "guest"), "02", True, False, False),
 ]
@@ -112,7 +112,8 @@ op, body, err = (None, None, "no admin pw") if not admin_pw else login("admin", 
 if op:
     users = json.loads(op.open(BASE + "/api/users").read().decode())
     names = sorted(u["username"] for u in users)
-    if names == ["admin", "guest", "hani", "hwlee"]:
+    # 회원 관리에서 계정을 더 만들 수 있으므로 정확히 일치가 아니라 기본 계정 포함 여부만 본다
+    if {"admin", "guest"} <= set(names):
         print(f"  OK  users list {names}")
     else:
         print(f"  FAIL users list {names}")

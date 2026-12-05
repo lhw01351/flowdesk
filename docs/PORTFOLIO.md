@@ -13,7 +13,7 @@
 | 기간 | 2026.10 (개인 프로젝트) |
 | 역할 | 기획 · 풀스택 구현 · WSL Tomcat 배포 · 외부 접속 검증 |
 | 형태 | Spring Boot WAR 모놀리스 (`/flowdesk`) |
-| URL | `http://<호스트>:8080/flowdesk/login.html` |
+| URL | `http://<호스트>:8080/flowdesk/app/login` |
 
 업무 문의 트래킹과 개인 루틴(인바디·리마인드·날씨)을 **한 계정·한 메뉴 체계**로 묶고,  
 Windows + WSL2 Tomcat + MySQL 환경에서 실제 접속 가능한 서비스로 올렸습니다.

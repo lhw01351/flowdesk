@@ -57,16 +57,16 @@ Browser → Windows:8080 → WslPortBridge → Tomcat(/flowdesk) → MySQL(cx_tr
 
 ## 화면
 
-| 메뉴 | 파일 | 설명 |
+| 메뉴 | 주소 | 설명 |
 |------|------|------|
-| 로그인 | `login.html` | 세션 · 접속 로그(기기/GPS) |
-| 홈 | `home.html` | 리마인드 · 날씨 · 인바디 요약 · 채팅 |
-| 문의 트래커 | `index.html` | CX CRUD · SLA · 소유자 콤보 |
-| 인바디 케어 | `health.html` | 체성분 입력 · 추이 |
-| 리마인드 | `remind.html` | 일정 CRUD · 캘린더 |
-| 로그인 로그 | `access.html` | 로그인·메뉴·기기·GPS (admin·hwlee) |
-| 회원 관리 | `users.html` | 계정·권한 · login-as (admin·hwlee) |
-| 메뉴 관리 | `menus.html` | 메뉴·권한 매핑 (admin·hwlee) |
+| 로그인 | `/app/login` | 세션 · 접속 로그(기기/GPS) |
+| 홈 | `/app/` | 리마인드 · 날씨 · 인바디 요약 · 채팅 |
+| 문의 트래커 | `/app/inquiries` | CX CRUD · SLA · 소유자 콤보 |
+| 인바디 케어 | `/app/inbody` | 체성분 입력 · 추이 |
+| 리마인드 | `/app/remind` | 일정 CRUD · 캘린더 |
+| 로그인 로그 | `/app/access` | 로그인·메뉴·기기·GPS (admin·hwlee) |
+| 회원 관리 | `/app/users` | 계정·권한 · login-as (admin·hwlee) |
+| 메뉴 관리 | `/app/menus` | 메뉴·권한 매핑 (admin·hwlee) |
 
 ## 로컬 실행 (H2)
 
@@ -87,7 +87,7 @@ cp /mnt/d/ispark_prj/flowdesk/target/flowdesk.war ~/tomcat/webapps/
 ~/tomcat/bin/shutdown.sh; ~/tomcat/bin/startup.sh
 ```
 
-접속: `http://<호스트>:8080/flowdesk/login.html`  
+접속: `http://<호스트>:8080/flowdesk/app/login`  
 자세한 절차: [docs/DEPLOY.md](docs/DEPLOY.md)
 
 ## 문서

@@ -37,10 +37,10 @@ cp /mnt/d/ispark_prj/flowdesk/target/flowdesk.war ~/tomcat/webapps/
 # WSL 세션이 바로 닫히면 프로세스가 죽을 수 있음 → nohup 권장
 nohup ~/tomcat/bin/catalina.sh start > ~/tomcat/logs/agent-start.log 2>&1
 sleep 10
-curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/login.html
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/app/login
 ```
 
-정상 시 `login.html` → **200**, 미로그인 `home.html` → **302**.
+정상 시 `app/login` → **200**, 미로그인 `home.html` → **302**.
 
 ## 3. URL
 
@@ -48,7 +48,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/login.ht
 |------|------|
 | WSL 로컬 | http://127.0.0.1:8080/flowdesk/ |
 | Windows/LAN | http://\<PC-LAN-IP\>:8080/flowdesk/ |
-| 로그인 | …/flowdesk/login.html |
+| 로그인 | …/flowdesk/app/login |
 
 공개 데모: `guest` / `guest` (권한 02). 관리 계정(`admin`·`hwlee`·`hani`) 비밀번호는 저장소에 두지 않으며 `FLOWDESK_PASS_*` / `~/tomcat/bin/setenv.sh` 로만 설정. 회원·메뉴 관리: admin·hwlee.
 
@@ -80,7 +80,7 @@ bash /mnt/d/ispark_prj/flowdesk/scripts/deploy-wsl.sh
 # 선택: bash scripts/smoke-test.sh   # FLOWDESK_PASS_* 필요 시 export
 ```
 
-체크: `/flowdesk/login.html` → 200 · 게스트 `guest`/`guest` 로그인 · 메뉴 진입
+체크: `/flowdesk/app/login` → 200 · `guest`/`guest` 로그인 · 메뉴 진입
 
 ## 6. 로컬 개발 (내장 실행)
 

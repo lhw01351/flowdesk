@@ -30,5 +30,5 @@ Write-Host "접속 URL 예시:"
 Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
   $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*"
 } | ForEach-Object {
-  Write-Host ("  http://{0}:8080/flowdesk/login.html" -f $_.IPAddress)
+  Write-Host ("  http://{0}:8080/flowdesk/app/login" -f $_.IPAddress)
 }

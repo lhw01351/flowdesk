@@ -13,7 +13,7 @@
 | Tomcat만 시작 | WSL: `~/tomcat/bin/startup.sh` |
 | Tomcat만 중지 | WSL: `~/tomcat/bin/shutdown.sh` |
 | 포트 브릿지 | Windows에서 `WslPortBridge.exe` (또는 시작프로그램) |
-| 로그인 URL | `http://127.0.0.1:8080/flowdesk/login.html` |
+| 로그인 URL | `http://127.0.0.1:8080/flowdesk/app/login` |
 
 배포 스크립트가 **중지 → WAR 교체 → 기동 → 헬스체크**까지 합니다.
 
@@ -45,7 +45,7 @@ cd /mnt/d/ispark_prj/flowdesk
 bash scripts/deploy-wsl.sh
 ```
 
-하는 일: git pull(develop) → `mvn clean package` → Tomcat shutdown → WAR 복사 → startup → `login.html` 200 확인
+하는 일: git pull(develop) → `mvn clean package` → Tomcat shutdown → WAR 복사 → startup → `app/login` 200 확인
 
 옵션:
 
@@ -61,7 +61,7 @@ SKIP_BUILD=1 bash scripts/deploy-wsl.sh    # 이미 빌드된 WAR만 배포
 ```bash
 # 상태 확인
 pgrep -a java || echo "Tomcat/Java 없음"
-curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/login.html
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/app/login
 
 # 중지
 ~/tomcat/bin/shutdown.sh
@@ -71,10 +71,10 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/login.ht
 # 시작 (SSH/세션 끊겨도 유지하려면 nohup)
 nohup ~/tomcat/bin/catalina.sh start > ~/tomcat/logs/agent-start.log 2>&1 &
 sleep 8
-curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/login.html
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/flowdesk/app/login
 ```
 
-정상: `login.html` → **200** · 미로그인 `home.html` → **302**
+정상: `app/login` → **200** · 미로그인 `home.html` → **302**
 
 로그:
 
