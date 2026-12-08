@@ -1,0 +1,83 @@
+/* 일정 화면 전용 스타일 (리마인드 화면 스타일을 바탕으로 칸 안에 제목을 보이게 확장) */
+.schedule-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: start;
+  max-width: 100%;
+}
+.schedule-layout > * { min-width: 0; max-width: 100%; }
+@media (max-width: 1000px) {
+  .schedule-layout { grid-template-columns: 1fr; }
+}
+.cal-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.cal-head strong { font-size:16px; font-weight:800; }
+.cal-nav {
+  border:1px solid var(--border); background:#fff; border-radius:8px;
+  padding:6px 10px; cursor:pointer; font-family:inherit; font-weight:700; font-size:13px;
+}
+
+/* 월 달력: 요일 머리 + 날짜 칸 */
+.sch-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.sch-dow { text-align:center; font-size:11px; font-weight:700; color:var(--text-ter); padding:6px 0; }
+.sch-day {
+  min-height:84px; padding:6px 5px; border:1px solid var(--border-light); border-radius:10px;
+  background:#fff; font-family:inherit; text-align:left; cursor:pointer;
+  display:flex; flex-direction:column; gap:3px; overflow:hidden;
+}
+.sch-day:disabled { cursor:default; background:transparent; border-color:transparent; }
+.sch-day.other { opacity:.28; }
+.sch-day .num { font-size:12px; font-weight:700; color:var(--text-sec); }
+.sch-day.sun .num { color:#D9534F; }
+.sch-day.sat .num { color:#3B7DD8; }
+.sch-day.today .num {
+  background:var(--primary); color:#fff; border-radius:999px; padding:0 6px; align-self:flex-start;
+}
+.sch-day.selected { border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-light); }
+.sch-chip {
+  display:block; font-size:11px; font-weight:600; line-height:1.5; padding:0 5px; border-radius:5px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  background:var(--primary-light); color:var(--primary-dark);
+}
+.sch-chip.naver { background:#E3F7EA; color:#1E8E4A; }
+.sch-more { font-size:11px; color:var(--text-ter); font-weight:700; padding-left:4px; }
+@media (max-width: 600px) {
+  .sch-day { min-height:56px; padding:4px 3px; }
+  .sch-chip { font-size:10px; padding:0 3px; }
+}
+
+/* 범례: 네이버(초록) / 직접 등록(보라) */
+.sch-legend { display:inline-block; width:10px; height:10px; border-radius:3px; margin:0 4px 0 0; vertical-align:-1px; }
+.sch-legend.naver { background:#1E8E4A; }
+.sch-legend.local { background:var(--primary); margin-left:12px; }
+
+/* 선택일 목록 */
+.sch-item {
+  border:1px solid var(--border-light); border-left:4px solid var(--primary); border-radius:10px;
+  padding:12px 14px; margin-bottom:8px; background:var(--surface-alt);
+}
+.sch-item.naver { border-left-color:#1E8E4A; }
+.sch-item .ttl { font-weight:800; font-size:14px; }
+.sch-item .meta { font-size:12px; color:var(--text-ter); margin-top:4px; }
+.sch-item .memo { font-size:12px; color:var(--text-sec); margin-top:6px; white-space:pre-wrap; }
+.sch-item .acts { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+.sch-badge {
+  display:inline-block; font-size:10px; font-weight:800; color:#1E8E4A; background:#E3F7EA;
+  border-radius:4px; padding:1px 5px; margin-right:6px; vertical-align:1px;
+}
+
+/* 등록 폼: 시작·종료 두 칸 */
+.sch-two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width: 600px) {
+  .sch-two { grid-template-columns:1fr; }
+}
+.form-actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+
+/* ICS 가져오기 */
+.sch-import-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+.sch-import-row input[type=file] { flex:1; min-width:0; font-size:13px; }
+.sch-import-result {
+  font-size:13px; font-weight:700; color:var(--primary-dark); background:var(--primary-light);
+  border-radius:8px; padding:8px 10px; margin-bottom:10px;
+}
+.sch-import-help { font-size:12px; color:var(--text-ter); margin-bottom:8px; }

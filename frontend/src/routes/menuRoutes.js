@@ -6,6 +6,7 @@
 export const MENU_ROUTES = {
   home: '/',
   remind: '/remind',
+  schedule: '/schedule',
   health: '/inbody',
   access: '/access',
   users: '/users',

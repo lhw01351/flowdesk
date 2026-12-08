@@ -155,3 +155,23 @@ CREATE TABLE IF NOT EXISTS chat_attachments (
   uploaded_by    VARCHAR(100),
   uploaded_at    VARCHAR(32)   NOT NULL
 );
+
+-- 개인 일정 (직접 등록 + 네이버 캘린더 ICS 가져오기)
+-- source: LOCAL(FlowDesk 에서 직접 등록) / NAVER(ICS 파일로 가져옴)
+-- ext_uid: ICS 의 UID — 같은 파일을 다시 올려도 중복 저장하지 않기 위한 키
+-- start_dt / end_dt: 'yyyy-MM-dd HH:mm' (하루 종일 일정은 00:00 ~ 23:59)
+CREATE TABLE IF NOT EXISTS schedules (
+  id           VARCHAR(64)   NOT NULL PRIMARY KEY,
+  username     VARCHAR(100)  NOT NULL,
+  source       VARCHAR(16)   NOT NULL,
+  ext_uid      VARCHAR(500),
+  title        VARCHAR(200)  NOT NULL,
+  location     VARCHAR(300),
+  content      VARCHAR(2000),
+  all_day_yn   CHAR(1)       DEFAULT 'N',
+  start_dt     VARCHAR(16)   NOT NULL,
+  end_dt       VARCHAR(16)   NOT NULL,
+  recur_rule   VARCHAR(500),
+  create_dt    VARCHAR(32),
+  modify_dt    VARCHAR(32)
+);

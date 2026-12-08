@@ -121,6 +121,9 @@ public class AuthDataBootstrap implements ApplicationRunner {
         "/health.html", "/api/inbody", "IB", 31, "N", all);
     upsertMenu("REMIND", "remind", "리마인드", "G_PERSONAL", 2, "Y",
         "/remind.html", "/api/reminders", "RM", 32, "N", all);
+    // 개인 일정 (네이버 캘린더 ICS 가져오기 + 직접 등록) — React 전용 화면이라 page 는 /app 경로
+    upsertMenu("SCHEDULE", "schedule", "일정", "G_PERSONAL", 2, "Y",
+        "/app/schedule", "/api/schedules", "일정", 33, "N", all);
     upsertMenu("USERS", "users", "회원 관리", "G_ADMIN", 2, "Y",
         "/users.html", "/api/users", "USR", 41, "Y", adminOnly);
     upsertMenu("MENUS", "menus", "메뉴 관리", "G_ADMIN", 2, "Y",

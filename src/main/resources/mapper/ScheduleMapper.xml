@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.flowdesk.mapper.ScheduleMapper">
+
+  <resultMap id="ScheduleMap" type="kr.flowdesk.domain.Schedule">
+    <id property="id" column="id"/>
+    <result property="username" column="username"/>
+    <result property="source" column="source"/>
+    <result property="extUid" column="ext_uid"/>
+    <result property="title" column="title"/>
+    <result property="location" column="location"/>
+    <result property="content" column="content"/>
+    <result property="allDayYn" column="all_day_yn"/>
+    <result property="startDt" column="start_dt"/>
+    <result property="endDt" column="end_dt"/>
+    <result property="recurRule" column="recur_rule"/>
+    <result property="createDt" column="create_dt"/>
+    <result property="modifyDt" column="modify_dt"/>
+  </resultMap>
+
+  <sql id="cols">
+    id, username, source, ext_uid, title, location, content, all_day_yn,
+    start_dt, end_dt, recur_rule, create_dt, modify_dt
+  </sql>
+
+  <!-- 일시는 'yyyy-MM-dd HH:mm' 문자열이라 문자열 비교로 기간 겹침을 판단한다 -->
+  <select id="selectByUserAndRange" resultMap="ScheduleMap">
+    SELECT <include refid="cols"/>
+    FROM schedules
+    WHERE username = #{username}
+      AND start_dt &lt;= CONCAT(#{to}, ' 23:59')
+      AND end_dt &gt;= CONCAT(#{from}, ' 00:00')
+    ORDER BY start_dt ASC, end_dt ASC, id ASC
+  </select>
+
+  <select id="selectById" resultMap="ScheduleMap">
+    SELECT <include refid="cols"/>
+    FROM schedules
+    WHERE id = #{id}
+  </select>
+
+  <select id="selectByExtUid" resultMap="ScheduleMap">
+    SELECT <include refid="cols"/>
+    FROM schedules
+    WHERE username = #{username} AND source = #{source} AND ext_uid = #{extUid}
+  </select>
+
+  <insert id="insert">
+    INSERT INTO schedules (id, username, source, ext_uid, title, location, content, all_day_yn,
+                           start_dt, end_dt, recur_rule, create_dt, modify_dt)
+    VALUES (#{id}, #{username}, #{source}, #{extUid}, #{title}, #{location}, #{content}, #{allDayYn},
+            #{startDt}, #{endDt}, #{recurRule}, #{createDt}, #{modifyDt})
+  </insert>
+
+  <update id="update">
+    UPDATE schedules
+    SET title = #{title},
+        location = #{location},
+        content = #{content},
+        all_day_yn = #{allDayYn},
+        start_dt = #{startDt},
+        end_dt = #{endDt},
+        recur_rule = #{recurRule},
+        modify_dt = #{modifyDt}
+    WHERE id = #{id} AND username = #{username}
+  </update>
+
+  <delete id="delete">
+    DELETE FROM schedules WHERE id = #{id} AND username = #{username}
+  </delete>
+
+  <delete id="deleteBySource">
+    DELETE FROM schedules WHERE username = #{username} AND source = #{source}
+  </delete>
+</mapper>

@@ -5,6 +5,7 @@ import LoginPage from '@/features/auth/LoginPage';
 import AppShell from '@/layouts/AppShell';
 import HomePage from '@/features/home/HomePage';
 import RemindPage from '@/features/reminder/RemindPage';
+import SchedulePage from '@/features/schedule/SchedulePage';
 import InbodyPage from '@/features/inbody/InbodyPage';
 import AccessPage from '@/features/access/AccessPage';
 import UsersPage from '@/features/users/UsersPage';
@@ -33,6 +34,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="inquiries" element={menu('cx', <InquiryPage />)} />
           <Route path="remind" element={menu('remind', <RemindPage />)} />
+          <Route path="schedule" element={menu('schedule', <SchedulePage />)} />
           <Route path="inbody" element={menu('health', <InbodyPage />)} />
           <Route path="access" element={menu('access', <AccessPage />)} />
           <Route path="users" element={menu('users', <UsersPage />)} />
